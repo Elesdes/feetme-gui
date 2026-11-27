@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "feetme-gui"
+version = "0.2.0"
+description = "FeetMe GUI: PyQt6 app for FeetMe smart insoles, built on the feetme library"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["feetme>=0.1.1,<0.2", "PyQt6>=6.5", "pyqtgraph>=0.13", "numpy>=1.24"]
+
+[project.scripts]
+feetme-gui = "feetme_gui.app:main"
+
+[tool.setuptools]
+# src/ itself is the package, imported as feetme_gui
+package-dir = { "feetme_gui" = "src" }
+packages = ["feetme_gui", "feetme_gui.widgets"]
