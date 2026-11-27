@@ -1,11 +1,14 @@
 # FeetMe GUI
 
+[![GitHub License](https://img.shields.io/github/license/Elesdes/feetme-gui)](LICENSE)
+
+> [!IMPORTANT]
+> This project is not affiliated with FeetMe. Use on devices you own.
+
 ## Overview
 
 This project is a desktop app for FeetMe smart insole. Its goal is to connect a left/right pair, show live
 pressure, IMU and stride data, and record it to CSV, which handles all Bluetooth and protocol work.
-
-Not affiliated with FeetMe. Use on devices you own.
 
 ## Setup
 
@@ -36,12 +39,12 @@ The window shows two insole pressure maps (kg/cm² in DYNAMIC, tared Δcounts in
 total load in HYBRID), a stride table, per-insole rates and status. Each mode is explained under the Mode box
 and in the ⓘ buttons:
 
-| Mode | What streams |
-|---|---|
-| `METRIC` (default) | one record per stride, computed on the insole |
-| `RAW16` | IMU ~146 Hz + 18 raw capacitance counts ~113 Hz |
-| `DYNAMIC` | 18 pressures in kg/cm² ~111 Hz while loaded, stride events |
-| `HYBRID` | tick, 3-D position, capa sum, CoP-y, gait flags ~48 Hz |
+| Mode               | What streams                                               |
+| ------------------ | ---------------------------------------------------------- |
+| `METRIC` (default) | one record per stride, computed on the insole              |
+| `RAW16`            | IMU ~146 Hz + 18 raw capacitance counts ~113 Hz            |
+| `DYNAMIC`          | 18 pressures in kg/cm² ~111 Hz while loaded, stride events |
+| `HYBRID`           | tick, 3-D position, capa sum, CoP-y, gait flags ~48 Hz     |
 
 Recordings: one folder per session, one CSV per insole and record kind
 (`DFDC48EB93A7_imu.csv`, ...), lists flattened (`counts_0...counts_17`), plus `host_time`.
@@ -55,3 +58,9 @@ HYBRID, not for RAW16 or loaded DYNAMIC, so the app switches both insoles to HYB
 a second one joins on the same adapter, and offers RAW16 again when one is left. A
 starved link greys out its map and logs a warning. Fix: a second USB Bluetooth dongle,
 selected in "Adapter" for one insole.
+
+## License
+
+This project is licensed under the Apache License (Version 2.0).
+
+See the [LICENSE](LICENSE) file for details.
